@@ -1,33 +1,33 @@
 import java.util.*;
-class Dijk {
+class DVR {
   public static void main(String[] a) {
     Scanner sc = new Scanner(System.in);
-    System.out.print("Enter vertices: ");
+    System.out.print("Enter number of nodes: ");
     int n = sc.nextInt();
-    int g[][] = new int[n][n];
-    System.out.println("Enter cost matrix (0 for no edge):");
+    int g[][] = new int[n][n], d[][] = new int[n][n];
+    System.out.println("Enter cost matrix (999 for no link):");
     for(int i=0;i<n;i++)
       for(int j=0;j<n;j++)
         g[i][j] = sc.nextInt();
-    System.out.print("Enter source vertex: ");
-    int s = sc.nextInt();
 
-    int d[] = new int[n], vis[] = new int[n];
-    Arrays.fill(d, 9999);
-    d[s] = 0;
-
-    for(int i=0;i<n-1;i++){
-      int u=-1,min=9999;
-      for(int j=0;j<n;j++)
-        if(vis[j]==0 && d[j]<min){ min=d[j]; u=j; }
-      vis[u]=1;
-      for(int v=0;v<n;v++)
-        if(g[u][v]!=0 && vis[v]==0 && d[u]+g[u][v]<d[v])
-          d[v]=d[u]+g[u][v];
-    }
-
-    System.out.println("\nShortest distances:");
+    // initial distance setup
     for(int i=0;i<n;i++)
-      System.out.println(s+" -> "+i+" = "+d[i]);
+      for(int j=0;j<n;j++)
+        d[i][j] = g[i][j];
+
+    // distance vector update
+    for(int k=0;k<n;k++)
+      for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+          if(d[i][j] > d[i][k] + d[k][j])
+            d[i][j] = d[i][k] + d[k][j];
+
+    System.out.println("\nRouting tables:");
+    for(int i=0;i<n;i++){
+      System.out.println("Node "+i+":");
+      for(int j=0;j<n;j++)
+        System.out.println("To "+j+" cost = "+d[i][j]);
+      System.out.println();
+    }
   }
 }
